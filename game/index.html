@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-lantern" viewBox="0 0 40 52" aria-hidden="true">
+        <ellipse cx="20" cy="24" rx="13" ry="17" fill="#ffb35c"/>
+        <ellipse cx="20" cy="24" rx="6" ry="17" fill="none" stroke="rgba(120,60,20,.45)" stroke-width="2"/>
+        <rect x="12" y="4" width="16" height="5" rx="2" fill="#3a2c4a"/>
+        <rect x="12" y="39" width="16" height="5" rx="2" fill="#3a2c4a"/>
+        <line x1="20" y1="44" x2="20" y2="49" stroke="#e8b34b" stroke-width="2.5"/>
+        <circle cx="20" cy="50" r="2" fill="#e8b34b"/>
+      </svg>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p class="subtitle">spot the difference</p>
+      </div>
+    </div>
+    <div class="scene-title">
+      <span id="scene-name">Harbor Lights</span>
+      <span id="scene-tagline" class="tagline">Dusk over the little harbour</span>
+    </div>
+  </header>
+
+  <nav class="controls" aria-label="Scene and difficulty">
+    <div class="tab-group" role="group" aria-label="Scene">
+      <button type="button" data-scene="harbor" class="tab active">Harbor Lights</button>
+      <button type="button" data-scene="garden" class="tab">Garden Picnic</button>
+      <button type="button" data-scene="market" class="tab">Night Market</button>
+      <button type="button" data-scene="cabin" class="tab">Forest Cabin</button>
+    </div>
+    <div class="tab-group" role="group" aria-label="Difficulty">
+      <button type="button" data-difficulty="easy" class="tab">Easy · 5</button>
+      <button type="button" data-difficulty="normal" class="tab active">Normal · 7</button>
+      <button type="button" data-difficulty="hard" class="tab">Hard · 10</button>
+    </div>
+  </nav>
+
+  <section class="hud" aria-label="Game status">
+    <div class="hud-found">
+      <span class="hud-label">Found</span>
+      <span id="found-count" class="found-count">0 / 7</span>
+      <span id="remaining" class="remaining-pill">7 remaining</span>
+      <span id="pips" class="pips" aria-hidden="true"></span>
+    </div>
+    <div class="hud-mid">
+      <span class="hud-label">Time</span>
+      <span id="timer" class="timer">0:00</span>
+      <span id="hearts" class="hearts" aria-label="Hearts left"></span>
+    </div>
+    <div class="hud-actions">
+      <button type="button" id="hint-btn" class="btn btn-hint">Hint (3)</button>
+      <button type="button" id="lens-btn" class="btn">Magnifier</button>
+      <button type="button" id="sound-btn" class="btn active">Sound on</button>
+      <button type="button" id="restart-btn" class="btn">Restart</button>
+      <button type="button" id="new-btn" class="btn">New game</button>
+    </div>
+  </section>
+
+  <main class="stage" id="stage">
+    <figure class="panel-card" id="figure-a">
+      <canvas id="panel-a" width="1120" height="840"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel-card" id="figure-b">
+      <canvas id="panel-b" width="1120" height="840"></canvas>
+      <figcaption>The twin</figcaption>
+    </figure>
+
+    <div id="overlay" class="overlay hidden" role="dialog" aria-labelledby="overlay-title">
+      <div class="overlay-card">
+        <div id="overlay-stars" class="overlay-stars"></div>
+        <h2 id="overlay-title">Every difference found!</h2>
+        <p id="overlay-stats" class="overlay-stats"></p>
+        <div class="overlay-actions">
+          <button type="button" id="next-btn" class="btn btn-primary">Next scene</button>
+          <button type="button" id="again-btn" class="btn">Play again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <footer class="howto">
+    <span><strong>How to play:</strong> the twin picture hides a handful of changes — a colour swapped,
+    something missing, something added. Click either picture where they differ. A wrong click costs
+    a heart and 5 seconds; a hint glows near one difference for 10 seconds.</span>
+    <span class="keys">Keys: <kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>R</kbd> restart ·
+    <kbd>N</kbd> next scene · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> difficulty</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
